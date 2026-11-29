@@ -16,8 +16,8 @@ Before tagging a release, update the version string in all of these places:
 - Change 2
 -- Change 2 sub-change 1
 
-$ This commit message will be omitted because of `$`
-- Everything below it will be ignored too as long as it has a `-`
+$ Only this line is omitted from the changelog, because it starts with `$`
+$ A line after it is kept unless it also starts with `$`, so prefix every line to hide
 ```
 
 - One `# file_name.py` block per file touched.

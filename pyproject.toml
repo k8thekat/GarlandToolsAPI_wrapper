@@ -66,6 +66,12 @@ ignore = [
     "FBT002", # Ignore "bool" type arguments and limited functionality statement.
 ]
 
+[tool.ruff.lint.per-file-ignores]
+"local.py" = [
+    "CPY001", # A local dev file, never shipped in the package.
+    "D103", # A local dev file, its test functions don't need docstrings.
+]
+
 [tool.ruff.lint.isort]
 split-on-trailing-comma = false
 combine-as-imports = true
@@ -83,7 +89,7 @@ venvPath = "."
 venv = ".venv"
 typeCheckingMode = "strict"
 pythonVersion = "3.12"
-exclude = ["logs/**", "**/.venv/**", "**/.vscode-server/", "/usr/*", "**/node_modules", "**/__pycache__", "**/.*"]
+exclude = [".logs/**", "**/.venv/**", "**/.vscode-server/", "/usr/*", "**/node_modules", "**/__pycache__", "**/.*"]
 # What directories to include (especially if there is non default files being used such as data files)
 include = [""]
 useLibraryCodeForTypes = true
@@ -102,5 +108,8 @@ build-backend = "setuptools.build_meta"
 
 [dependency-groups]
 dev = [
-    "asqlite>=2.0.0",
+    "neko-devkit",
 ]
+
+[tool.uv.sources]
+neko-devkit = { git = "ssh://git@github.com/k8thekat/neko_devkit.git", rev = "v0.1.0" }

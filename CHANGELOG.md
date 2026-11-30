@@ -1,3 +1,81 @@
+# Version - 1.5.3 - [36d75fe](https://github.com/k8thekat/GarlandToolsAPI_wrapper/commit/36d75fe)
+## neko_devkit 0.3.1
+- *Claude AI-Assisted*
+
+### pyproject.toml
+- Moved the neko_devkit pin to v0.3.1.
+
+### uv.lock
+- Updated neko_devkit to v0.3.1.
+
+### .github/workflows/changelog.yml
+- Moved the neko_devkit pin to v0.3.1.
+
+### local.py
+- Removed the pyright ignore on `write_data_to_file`.
+	- It takes a TypedDict since neko_devkit 0.2.0.
+
+## Dev tooling moved to neko_devkit and version bump to 1.5.3
+
+
+### .github/scripts/gen_changelog.py
+- Removed the script, because `neko-changelog` from neko_devkit generates the changelog.
+
+### .github/workflows/changelog.yml
+- Updated to the neko_devkit changelog workflow.
+	- Added a uv install step, and a `neko-changelog` run pinned to neko_devkit `v0.1.0` that reads the `NEKO_DEVKIT_TOKEN` secret.
+	- Added a commit and push step that runs only when `CHANGELOG.md` changed.
+	- Added a `changelog` concurrency group that keeps it to one run at a time.
+- Removed the unused `id-token: write` permission.
+
+### .gitignore
+- Updated the project folders to take a `.` prefix.
+	- `*logs` and `*local_data/` became `.logs/` and `.local_data/`.
+
+### .vscode/settings.json
+- Added `python.analysis.supportRestructuredText`.
+
+### .vscode/tasks.json
+- Updated the docstring attribute tasks to run `neko-docstring-attrs` from the venv instead of `numpy_template/docstring_attrs.py`.
+
+### NOTES.md
+- Fixed the `$` rule in the commit message example, where only a line that starts with `$` is omitted.
+
+### async_garlandtools/__init__.py
+- Updated the version from 1.5.2 to 1.5.3.
+
+### local.py
+- Removed the `Local`, `SQLHandler`, `LogHandler` and `Launcher` classes and the `DumpParameters`/`WriteDataParameters` TypedDicts.
+	- Added imports of `Launcher`, `build_parser`, `run_launcher` and `write_data_to_file` from neko_devkit in their place.
+- Updated `LOCAL_DATA_PATH` and `RESPONSE_PATH` to resolve from the working directory.
+- Moved local data to `.local_data`.
+
+### numpy_template/docstring_attrs.py
+- Removed the script, because `neko-docstring-attrs` from neko_devkit replaces it.
+
+### numpy_template/numpy.mustache
+- Fixed the parameter lines to read `name : type`, with the space before the colon that numpydoc uses.
+
+### pyproject.toml
+- Removed the `asqlite` dev dependency.
+- Added the `neko-devkit` dev dependency, sourced from git at `v0.1.0`.
+- Added ruff per-file ignores for `local.py` (`CPY001`, `D103`).
+- Updated the pyright exclude from `logs/**` to `.logs/**`.
+
+### uv.lock
+- Added `neko-devkit` 0.1.0 and removed `asqlite`.
+
+## Changelog generator fixes
+
+
+### .github/scripts/gen_changelog.py *w/Claude
+- Version lookup also accepts the older `## Version -` header.
+- Fixed the first line of every commit being dropped; `git log` was passed `'--format="%B"'`, and without a shell the quotes are literal.
+	- Theme headers were lost and a `$` first line was never skipped once a release spanned more than one commit.
+- Headers are one `#` deeper than the commit line and always spaced, so `# file.py` becomes `## file.py` and `## Sub` nests as `### Sub`.
+- Branch check uses `git branch --show-current` instead of the first line of `git branch`, which is alphabetical.
+- The branch error message reported the closed `changelog` file instead of the branch.
+
 # Version - 1.5.2 - [a4a2168](https://github.com/k8thekat/GarlandToolsAPI_wrapper/commit/a4a2168)
 ### Overall
 Dev tooling, local.py refactor and linting config updates

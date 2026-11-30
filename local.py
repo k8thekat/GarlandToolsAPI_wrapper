@@ -37,9 +37,7 @@ async def local_test() -> None:
     # for node in nodes:
     #     print(node)
     #     print(await garland_tools.node(node))
-    # TODO: Remove the ignore once neko_devkit is pinned to v0.2.0.
-    # v0.1.0's `write_data_to_file` doesn't take a TypedDict.
-    write_data_to_file(file_name="npc.json", data=data, path=RESPONSE_PATH)  # pyright: ignore[reportArgumentType]
+    write_data_to_file(file_name="npc.json", data=data, path=RESPONSE_PATH)
     await garland_tools.close()
 
 

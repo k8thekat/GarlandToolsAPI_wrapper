@@ -124,7 +124,7 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "neko-devkit", git = "ssh://git@github.com/k8thekat/neko_devkit.git?rev=v0.3.1" }]
+dev = [{ name = "neko-devkit", git = "ssh://git@github.com/k8thekat/neko_devkit.git?rev=v0.4.0" }]
 
 [[package]]
 name = "attrs"
@@ -278,8 +278,8 @@ wheels = [
 
 [[package]]
 name = "neko-devkit"
-version = "0.3.1"
-source = { git = "ssh://git@github.com/k8thekat/neko_devkit.git?rev=v0.3.1#e9de23fc9bdc61b56acb4fbd9afa658d88c623b8" }
+version = "0.4.0"
+source = { git = "ssh://git@github.com/k8thekat/neko_devkit.git?rev=v0.4.0#f7599e2726e21514470a93c111c6be81e5d1f879" }
 
 [[package]]
 name = "propcache"

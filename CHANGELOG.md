@@ -1,3 +1,34 @@
+# Version - 1.5.4 - [9165137](https://github.com/k8thekat/GarlandToolsAPI_wrapper/commit/9165137)
+## License metadata
+- *Claude AI-Assisted*
+- Bumped the version to `1.5.4`.
+
+### pyproject.toml
+- Updated `license` to the SPDX string `GPL-3.0-or-later AND MIT`.
+	- setuptools drops the table form on 2027-02-18.
+	- The MIT part covers the code borrowed from the upstream fork.
+- Added `license-files` with both license files.
+- Removed the license classifier.
+- Raised the `setuptools` minimum to `77.0`.
+
+### LICENSE
+- Replaced the upstream MIT text with the GPLv3 text.
+
+### LICENSE-garlandtools
+- Added the upstream MIT license, moved from `LICENSE`.
+
+## neko_devkit 0.4.0
+- *Claude AI-Assisted*
+
+### pyproject.toml
+- Moved the neko_devkit pin to v0.4.0.
+
+### uv.lock
+- Updated neko_devkit to v0.4.0.
+
+### .github/workflows/changelog.yml
+- Moved the neko_devkit pin to v0.4.0.
+
 # Version - 1.5.3 - [36d75fe](https://github.com/k8thekat/GarlandToolsAPI_wrapper/commit/36d75fe)
 ## neko_devkit 0.3.1
 - *Claude AI-Assisted*

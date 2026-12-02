@@ -23,7 +23,7 @@ from __future__ import annotations
 __title__ = "GarlandToolsAPI_wrapper"
 __author__ = "k8thekat"
 __license__ = "GNU"
-__version__ = "1.5.3"
+__version__ = "1.5.4"
 __credits__ = "Universalis, GarlandTools, GarlandTools-PIP and SquareEnix"
 
 from typing import TYPE_CHECKING, Literal, NamedTuple
@@ -45,7 +45,7 @@ class VersionInfo(NamedTuple):  # noqa: D101
 version_info: VersionInfo = VersionInfo(  # noqa: F821
     major=1,
     minor=5,
-    revision=3,
+    revision=4,
     release_level="release",
 )
 
